@@ -1,0 +1,76 @@
+@import "tailwindcss";
+@import "@fontsource-variable/roboto";
+
+/* The colours of the MMusic app, with the steps between them that a table needs. */
+@theme {
+  --font-sans: "Roboto Variable", system-ui, sans-serif;
+
+  --color-background: #000000;
+  --color-sidebar: #0b0f11;
+  --color-surface: #12181a;
+  --color-surface-strong: #1b2326;
+  --color-border: #2a3336;
+  /* Edges of controls: 3:1 on the background. */
+  --color-input: #657276;
+  --color-foreground: #f4f7f7;
+  --color-muted: #aab4b7;
+  --color-primary: #00c2cb;
+  --color-primary-hover: #39d2da;
+  --color-primary-foreground: #00191b;
+  --color-accent-light: #a6f3ff;
+  --color-danger: #ff7070;
+  --color-danger-solid: #c92a2a;
+  --color-danger-solid-hover: #b02323;
+  --color-warning: #f2c063;
+
+  --animate-in-fade: in-fade 150ms ease-out;
+  --animate-in-sheet: in-sheet 200ms ease-out;
+
+  @keyframes in-fade {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes in-sheet {
+    from {
+      transform: translateX(-100%);
+    }
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+    scrollbar-color: var(--color-input) transparent;
+  }
+  html {
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-background font-sans text-sm text-foreground antialiased;
+  }
+  ::selection {
+    @apply bg-primary text-primary-foreground;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-primary;
+  }
+  button:not(:disabled),
+  select:not(:disabled) {
+    cursor: pointer;
+  }
+  h1,
+  h2 {
+    text-wrap: balance;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+  }
+}
