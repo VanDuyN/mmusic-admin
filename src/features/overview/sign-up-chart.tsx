@@ -27,7 +27,7 @@ export function SignUpChart({ signUps }: { signUps: Stats["signUps"] }) {
       </figcaption>
       <div aria-hidden>
         <div className="relative">
-          <span className="absolute top-0 left-0 -translate-y-1/2 bg-black pr-1 text-xs text-muted tabular-nums">
+          <span className="absolute top-0 left-0 -translate-y-1/2 bg-background pr-1 text-xs text-muted tabular-nums">
             {formatNumber(most)}
           </span>
           <div className="flex h-44 items-end border-y" onPointerLeave={() => setActive(undefined)}>
